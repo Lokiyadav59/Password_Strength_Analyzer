@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PassGuard Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        const loggedInUser = sessionStorage.getItem("loggedInUser");
+
+        if (!loggedInUser) {
+            window.location.replace("login.html");
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">🔐 PassGuard</div>
+
+        <h1>Password Security Dashboard</h1>
+
+        <p class="subtitle">
+            Welcome to your personal password security analyzer.
+        </p>
+
+        <div class="analyzer">
+
+            <h2 id="welcomeUser">Welcome!</h2>
+
+            <button type="button" onclick="logout()">
+                Logout
+            </button>
+
+            <hr>
+
+            <h2>Password Strength Analyzer</h2>
+
+            <p>Check how strong your password is.</p>
+
+            <label for="password">Enter Your Password</label>
+
+            <div class="input-box">
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                >
+
+                <button type="button" id="toggleBtn">
+                    Show
+                </button>
+            </div>
+
+            <div class="strength-bar">
+                <div id="strengthFill"></div>
+            </div>
+
+            <h3 id="strengthText">
+                Password Strength: Not Checked
+            </h3>
+
+            <h2 id="score">Score: 0/100</h2>
+
+            <div class="requirements">
+
+                <p id="length">○ At least 12 characters</p>
+
+                <p id="uppercase">
+                    ○ Uppercase and lowercase letters
+                </p>
+
+                <p id="number">○ Contains a number</p>
+
+                <p id="symbol">
+                    ○ Contains a special character
+                </p>
+
+                <p id="pattern">
+                    ○ Avoids common patterns
+                </p>
+
+            </div>
+
+            <div class="tips">
+
+                <h3>💡 Security Suggestions</h3>
+
+                <ul id="suggestions">
+                    <li>Enter a password to get suggestions.</li>
+                </ul>
+
+            </div>
+
+            <button
+                type="button"
+                class="generate"
+                id="generateBtn"
+            >
+                Generate Strong Password
+            </button>
+
+        </div>
+
+        <footer>
+            Password Strength Analyzer | PassGuard
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
